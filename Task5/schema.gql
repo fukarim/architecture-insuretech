@@ -1,0 +1,45 @@
+schema {
+  query: Query
+}
+
+type Query {
+  """
+  Получить информацию о клиенте по ID.
+  Позволяет потребителю выбрать только необходимые поля клиента,
+  документов и родственников.
+  """
+  client(id: ID!): Client
+}
+
+type Client {
+  id: ID!
+  name: String
+  age: Int
+
+  """
+  Список документов клиента.
+  Эквивалент REST-операции GET /clients/{id}/documents
+  """
+  documents: [Document!]!
+
+  """
+  Список родственников клиента.
+  Эквивалент REST-операции GET /clients/{id}/relatives
+  """
+  relatives: [Relative!]!
+}
+
+type Document {
+  id: ID!
+  type: String
+  number: String
+  issueDate: String
+  expiryDate: String
+}
+
+type Relative {
+  id: ID!
+  relationType: String
+  name: String
+  age: Int
+}

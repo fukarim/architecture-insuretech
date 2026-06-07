@@ -1,0 +1,15 @@
+query GetClientCard($id: ID!) {
+    client(id: $id) {
+        id
+        name
+        documents {
+            type
+            number
+            expiryDate
+        }
+        relatives {
+            relationType
+            name
+        }
+    }
+}
